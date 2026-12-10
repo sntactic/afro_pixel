@@ -24,12 +24,15 @@ export class ImageItem extends Component{
 
     bindEvents(element){
         const changer = (delta) => {
-            if(this.state.quantite + delta < 1){
-                element.dispatchEvent(new CustomEvent('suprimerDuPanier', {
-                    detail: { itemId: this.props.id },
-                    bubbles: true
-                }))
-            }else{
+            if (this.state.quantite + delta < 1) {
+                if (confirm("Retirer cet article du panier ?")) {
+                    element.dispatchEvent(new CustomEvent('suprimerDuPanier', {
+                        detail: { itemId: this.props.id },
+                        bubbles: true
+                    }));
+                }
+            }
+            else{
                 this.setState(({ quantite }) => ({ quantite: quantite + delta }));
                 this.element.dispatchEvent(new CustomEvent('quantite', { bubbles: true }));
             }

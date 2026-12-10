@@ -11,7 +11,7 @@ export class PanierItems extends Component{
         const { items } = this.state;
 
         if (items.has(produit.id)) {
-            items.get(produit.id).state.quantite += quantite;
+            alert(` "${items.get(produit.id).props.nom}" est deja dans le panier`);
         } else {
             const item = new ImageItem({ ...produit, dansPanier: true });
             item.state.quantite = quantite;
