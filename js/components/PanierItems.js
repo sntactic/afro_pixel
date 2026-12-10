@@ -34,8 +34,11 @@ export class PanierItems extends Component{
     }
 
     bindEvents(element) {
-        const liste = element.querySelector(".liste_produits");
-        this.state.items.forEach(item => item.mount(liste));
         element.addEventListener("quantite", () => this.update());
+    }
+
+    mountChildren(element){
+        const liste = element.querySelector(".liste_produits");
+        this.state.items.forEach(item => this.mountChild(item, liste));
     }
 }

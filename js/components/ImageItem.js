@@ -23,13 +23,13 @@ export class ImageItem extends Component{
     }
 
     bindEvents(element){
-        element.querySelector('[data-action="incremente"]').addEventListener('click', () => {
-            this.setState(({ quantite }) => ({ quantite: quantite + 1 }));
-        });
+        const changer = (delta) => {
+            this.setState(({ quantite }) => ({ quantite: Math.max(1, quantite + delta) }));
+            this.element.dispatchEvent(new CustomEvent('quantite', { bubbles: true }));
+        };
 
-        element.querySelector('[data-action="decremente"]').addEventListener('click', () => {
-            this.setState(({ quantite }) => ({ quantite: Math.max(1, quantite - 1) }));
-        });
+        element.querySelector('[data-action="incremente"]').addEventListener('click', () => changer(1));
+        element.querySelector('[data-action="decremente"]').addEventListener('click', () => changer(-1));
 
         element.querySelector('.ajouter_panier')?.addEventListener('click', () => {
             element.dispatchEvent(new CustomEvent('ajouter', {
