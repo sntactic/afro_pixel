@@ -24,8 +24,16 @@ export class ImageItem extends Component{
 
     bindEvents(element){
         const changer = (delta) => {
-            this.setState(({ quantite }) => ({ quantite: Math.max(1, quantite + delta) }));
-            this.element.dispatchEvent(new CustomEvent('quantite', { bubbles: true }));
+            if(this.state.quantite + delta < 1){
+                element.dispatchEvent(new CustomEvent('suprimerDuPanier', {
+                    detail: { itemId: this.props.id },
+                    bubbles: true
+                }))
+            }else{
+                this.setState(({ quantite }) => ({ quantite: quantite + delta }));
+                this.element.dispatchEvent(new CustomEvent('quantite', { bubbles: true }));
+            }
+            
         };
 
         element.querySelector('[data-action="incremente"]').addEventListener('click', () => changer(1));

@@ -17,8 +17,8 @@ export class PanierItems extends Component{
             item.state.quantite = quantite;
             items.set(produit.id, item);
         }
-
-        this.update();
+        
+        this.setState(this.state)
     }
 
     template(){
@@ -35,6 +35,10 @@ export class PanierItems extends Component{
 
     bindEvents(element) {
         element.addEventListener("quantite", () => this.update());
+        element.addEventListener("suprimerDuPanier", (e) => {
+            this.state.items.delete(e.detail.itemId);
+            this.setState(this.state)
+        })
     }
 
     mountChildren(element){
