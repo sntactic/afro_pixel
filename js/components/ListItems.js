@@ -12,6 +12,10 @@ export class ListItems extends Component{
     }
 
     bindEvents(element){
-        this.items.forEach(item => item.mount(element));
+
+    }
+
+    mountChildren(element){
+        this.items.forEach(item => this.mountChild(item, element));
     }
 }
