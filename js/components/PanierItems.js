@@ -7,6 +7,15 @@ export class PanierItems extends Component{
         this.state = { items: new Map() };
     }
 
+    majCountItems(){
+        const count = [...this.state.items.values()]
+                .reduce((s, i) => s + i.state.quantite, 0);
+        this.element.dispatchEvent(new CustomEvent("majCountQuatite", {
+            detail: { count },
+            bubbles: true
+        }));
+    }
+
     ajouter({ produit, quantite }) {
         const { items } = this.state;
 
@@ -16,6 +25,7 @@ export class PanierItems extends Component{
             const item = new ImageItem({ ...produit, dansPanier: true });
             item.state.quantite = quantite;
             items.set(produit.id, item);
+            this.majCountItems()
         }
         
         this.setState(this.state)
@@ -34,10 +44,15 @@ export class PanierItems extends Component{
     }
 
     bindEvents(element) {
-        element.addEventListener("quantite", () => this.update());
+        element.addEventListener("quantite", () => {
+            this.update();
+            this.majCountItems()
+        });
+
         element.addEventListener("suprimerDuPanier", (e) => {
             this.state.items.delete(e.detail.itemId);
             this.setState(this.state)
+            this.majCountItems()
         })
     }
 

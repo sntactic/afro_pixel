@@ -19,3 +19,8 @@ listItems.mount(document.querySelector("#catalogue"))
 const panier = new PanierItems()
 panier.mount(document.querySelector(".panier"))
 document.addEventListener('ajouter', (e) => panier.ajouter(e.detail));
+
+//mise a jour du comptes des items
+document.addEventListener("majCountQuatite", (e)=>{
+    document.querySelector("#count_items").innerHTML = e.detail.count;
+})
